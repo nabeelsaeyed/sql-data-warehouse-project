@@ -9,8 +9,10 @@ create table silver.crm_cust_info (
 	dwh_create_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+DROP TABLE IF exists silver.crm_prd_info;
 create table silver.crm_prd_info (
 	prd_id INT,
+	cat_id VARCHAR(50),
 	prd_key VARCHAR(50),
 	prd_nm VARCHAR(50),
 	prd_cost INT,
@@ -53,6 +55,7 @@ create table silver.erp_PX_CAT_G1V2 (
 	MAINTENANCE VARCHAR(50),
 	dwh_create_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
 
 
 
