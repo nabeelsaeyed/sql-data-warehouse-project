@@ -105,4 +105,27 @@ select
 from bronze.crm_sales_details
 ;
 
+-- Cleaning and inserting erp_cust_az12 table in silver layer
+insert into silver.erp_cust_az12 (
+	cid,
+	bdate,
+	gen
+)
+select 
+	case		-- Handle invalid value, remove NAS prefix if present
+		when cid like 'NAS%' then substring(cid, 4, length(cid))
+		else cid 
+	end as cid,
+	case		-- Handle invalid value, set future birthdates to NULL
+		when bdate > CURRENT_DATE then null
+		else bdate 
+	end as bdate,
+	case		-- Data normalization, mapping the codes to normal values
+		when upper(trim(gen)) in ('F', 'FEMALE') then 'Female'
+		when upper(trim(gen)) in ('M', 'MALE') then 'Male'
+		else 'n/a' -- Normalize gender value and handle unknown cases
+	end as gen
+from bronze.erp_cust_az12
+;
+
 
