@@ -129,3 +129,20 @@ from bronze.erp_cust_az12
 ;
 
 
+-- Cleaning and inserting data in erp_loc_a101 table in silver layer
+insert into silver.erp_loc_a101(
+	cid,
+	cntry
+)
+select
+	replace(cid,'-', '') cid,		-- Handled invalid values.
+	case		-- Data normalisation, Normalise and Handle missing or blank country codes.
+		when trim(upper(cntry)) in ('US', 'USA', 'UNITED STATES') then 'United States'
+		when trim(upper(cntry)) in ('DE', 'GERMANY') then 'Germany'
+		when trim(cntry) = ('') or cntry is null then 'n/a'
+		else trim(cntry) 
+	end as cntry	
+from bronze.erp_loc_a101;
+
+
+
