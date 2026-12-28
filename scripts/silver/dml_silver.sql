@@ -145,4 +145,19 @@ select
 from bronze.erp_loc_a101;
 
 
+-- Cleaning and inserting data in erp_px_cat_g1v2 table in silver layer
+insert into silver.erp_px_cat_g1v2(
+	id,
+	cat,
+	subcat,
+	maintenance
+)
+select		-- Data is already clean, no transformation needed
+	id,
+	cat,
+	subcat,
+	maintenance
+from bronze.erp_px_cat_g1v2;
+
+
 
